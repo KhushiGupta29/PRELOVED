@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add New Outfit</title>
+
+  <!-- Font Awesome (if you use icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f6f7ff, #fff0f7);
+      min-height: 100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding: 20px;
+    }
+
+    .card{
+      width: 100%;
+      max-width: 550px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0px 12px 30px rgba(0,0,0,0.12);
+      overflow:hidden;
+    }
+
+    .card-header{
+      padding: 20px 25px;
+      background: linear-gradient(135deg, #6c63ff, #ff4d9d);
+      color: white;
+    }
+
+    .card-header h2{
+      margin:0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .card-header p{
+      margin-top: 6px;
+      margin-bottom: 0;
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    .card-body{
+      padding: 25px;
+    }
+
+    .form-group{
+      margin-bottom: 15px;
+    }
+
+    label{
+      display:block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    input, select{
+      width: 100%;
+      padding: 12px 12px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    input:focus, select:focus{
+      border-color: #6c63ff;
+      box-shadow: 0px 0px 0px 3px rgba(108, 99, 255, 0.15);
+    }
+
+    .row{
+      display:flex;
+      gap: 12px;
+    }
+
+    .row .form-group{
+      flex: 1;
+    }
+
+    .btns{
+      display:flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn{
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary{
+      background: linear-gradient(135deg, #6c63ff, #ff4d9d);
+      color: white;
+    }
+
+    .btn-primary:hover{
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary{
+      background: #f2f2f2;
+      color: #333;
+    }
+
+    .btn-secondary:hover{
+      background: #e8e8e8;
+    }
+
+    .note{
+      font-size: 12px;
+      color: #666;
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="fa-solid fa-shirt"></i> Add New Outfit</h2>
+      <p>Fill the details below to add an outfit into your inventory</p>
+    </div>
+
+    <div class="card-body">
+      <form action="/admin/outfits" method="POST">
+
+        <div class="form-group">
+          <label>Outfit Id</label>
+          <input type="text" name="listing[itemId]" placeholder="Example: Blue Silk Saree" required>
+        </div>
+        <div class="form-group">
+          <label>Outfit Title</label>
+          <input type="text" name="listing[name]" placeholder="Example: Blue Silk Saree" required>
+        </div>
+
+        <!-- <div class="row">
+          <div class="form-group">
+            <label>Category</label>
+            <select name="category" required>
+              <option value="">Select category</option>
+              <option value="Ethnic">Ethnic</option>
+              <option value="Western">Western</option>
+              <option value="Traditional">Traditional</option>
+              <option value="Partywear">Partywear</option>
+              <option value="Casual">Casual</option>
+              <option value="Other">Other</option>
+            </select>
+          </div> -->
+
+          <div class="form-group">
+            <label>Rent Per Day (₹)</label>
+            <input type="number" name="listing[rentPerDay]" placeholder="Example: 200" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>Status</label>
+            <select name="listing[status]" required>
+              <option value="Available">Available</option>
+              <option value="Rented">Rented</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Image URL</label>
+            <input type="text" name="listing[images]" placeholder="Paste image link here" required>
+          </div>
+        </div>
+
+        <div class="btns">
+          <a href="/admin" class="btn btn-secondary" style="text-decoration:none; text-align:center; line-height: 28px;">
+            Cancel
+          </a>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Add Outfit
+          </button>
+        </div>
+
+        <div class="note">
+          ✅ After adding, you will be redirected back to Admin Dashboard.
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
+
+
+
+
+<!-- <div class="modal fade" id="addItemModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add New Outfit</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+  
+        <div class="modal-body">
+          <form action="/admin/outfits" method="POST">
+            <div class="mb-3">
+              <label class="form-label">Item Name</label>
+              <input type="text" class="form-control" name="item_name">
+            </div>
+  
+            <div class="mb-3">
+              <label class="form-label">Rent Per Day</label>
+              <input type="number" class="form-control" name="per_day_rent">
+            </div>
+          </form>
+
+          <!-- <form action="/admin/outfits" method="POST">
+            <input name="listing[name]" placeholder="enter title"  type="text">
+            <BR></BR><br>
+            <textarea name="listing[itemId]" placeholder="enter id" ></textarea>
+    <br><br>
+            <input name="listing[image]" placeholder="enter url"  type="text">
+        <br><br>
+            <input name="listing[rentPerDay]" placeholder="enter per day rent"  type="number">
+            <br><br>
+            
+            <input name="listing[status]" placeholder="enter status"  type="text">
+            <br><br> 
+</form> -->
+
+            <!-- <form action="/admin/outfits" method="POST" class="p-4">
+
+              <div class="mb-3">
+                <label>id</label>
+                <input name="itemId" class="form-control" required />
+              </div>
+            
+              <div class="mb-3">
+                <label>Outfit Title</label>
+                <input name="name" class="form-control" required />
+              </div>
+            
+              <div class="mb-3">
+                <label>Rent Per Day</label>
+                <input name="rentPerDay" type="number" class="form-control" required />
+              </div>
+            
+              <div class="mb-3">
+                <label>Status</label>
+                <select name="status" class="form-control">
+                  <option value="Available">Available</option>
+                  <option value="Rented">Rented</option>
+                </select>
+              </div>
+            
+              <div class="mb-3">
+                <label>Image URL</label>
+                <input name="image" class="form-control" required />
+              </div>
+            
+              <button class="btn btn-success">Add Outfit</button>
+            
+            </form>
+             -->
+          
+           
+    
+            
+    
+        <!-- </form> -->
+
+
+
+        <!-- </div>
+  
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Add Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+   --> 

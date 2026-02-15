@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= listing.name || listing.title %> | Outfit Details</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body{
+      background: #f6f7fb;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    .page-wrap{
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .top-actions{
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand-title{
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      color: #111827;
+    }
+
+    .card-soft{
+      background: white;
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    .gallery{
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .main-img{
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #f3f4f6;
+      min-height: 360px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .main-img img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .thumbs{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .thumb{
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #f3f4f6;
+      height: 170px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .thumb:hover{
+      transform: translateY(-2px);
+    }
+
+    .thumb img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .details{
+      padding: 18px 18px 22px 18px;
+      border-top: 1px solid rgba(17, 24, 39, 0.08);
+    }
+
+    .outfit-name{
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .muted{
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    .chip{
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #fafafa;
+      color: #111827;
+    }
+
+    .chip.primary{
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #3730a3;
+    }
+
+    .chip.success{
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .chip.warning{
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .grid-info{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .info-box{
+      background: #fbfbfb;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .info-label{
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 2px;
+    }
+
+    .info-value{
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .btn-soft{
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 600;
+    }
+
+    .danger-btn{
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .danger-btn:hover{
+      background: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .footer-actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    @media(max-width: 900px){
+      .gallery{
+        grid-template-columns: 1fr;
+      }
+      .thumbs{
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .thumb{
+        height: 120px;
+      }
+      .grid-info{
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrap">
+
+    <div class="top-actions">
+      <h1 class="brand-title">Outfit Details</h1>
+
+      <a href="/admin#inventory-section" class="btn btn-outline-dark btn-soft">
+        ← Back to Dashboard
+      </a>
+    </div>
+
+    <div class="card-soft">
+
+      <!-- Gallery -->
+      <div class="gallery">
+
+        <% 
+          const images = (listing.images && listing.images.length > 0) ? listing.images : [];
+          const mainImage = images[0] || "https://via.placeholder.com/900x700?text=No+Image";
+        %>
+
+        <div class="main-img">
+          <img id="mainPreview" src="<%= mainImage %>" alt="Outfit Image">
+        </div>
+
+        <div class="thumbs">
+          <% if(images.length > 0) { %>
+            <% images.forEach((img) => { %>
+              <div class="thumb" onclick="setMainImage('<%= img %>')">
+                <img src="<%= img %>" alt="Outfit Thumbnail">
+              </div>
+            <% }) %>
+          <% } else { %>
+            <div class="thumb">
+              <img src="https://via.placeholder.com/400x300?text=No+Image" alt="No Image">
+            </div>
+          <% } %>
+        </div>
+
+      </div>
+
+      <!-- Details -->
+      <div class="details">
+        <div class="outfit-name">
+          <%= listing.name || listing.title || "Untitled Outfit" %>
+        </div>
+
+        <div class="muted">
+          Outfit ID: <strong><%= listing.itemId || listing._id %></strong>
+        </div>
+
+        <div class="chips">
+          <span class="chip primary">
+            <i class="fa-solid fa-tag me-1"></i>
+            <%= listing.category || "Other" %>
+          </span>
+
+          <% if(listing.status === "Available") { %>
+            <span class="chip success">
+              <i class="fa-solid fa-circle-check me-1"></i> Available
+            </span>
+          <% } else if(listing.status === "Rented") { %>
+            <span class="chip warning">
+              <i class="fa-solid fa-clock me-1"></i> Rented
+            </span>
+          <% } else { %>
+            <span class="chip">
+              <i class="fa-solid fa-circle-info me-1"></i> <%= listing.status || "Unknown" %>
+            </span>
+          <% } %>
+
+          <span class="chip">
+            <i class="fa-solid fa-indian-rupee-sign me-1"></i>
+            ₹<%= listing.rentPerDay || 0 %> / day
+          </span>
+        </div>
+
+        <div class="grid-info">
+          <div class="info-box">
+            <div class="info-label">Rent Per Day</div>
+            <div class="info-value">₹<%= listing.rentPerDay || 0 %></div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-label">Category</div>
+            <div class="info-value"><%= listing.category || "Other" %></div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-label">Status</div>
+            <div class="info-value"><%= listing.status || "Unknown" %></div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-label">MongoDB ID</div>
+            <div class="info-value"><%= listing._id %></div>
+          </div>
+        </div>
+
+        <% if(listing.description) { %>
+          <div class="mt-4">
+            <div class="info-label">Description</div>
+            <div class="info-value" style="font-weight: 500;">
+              <%= listing.description %>
+            </div>
+          </div>
+        <% } %>
+
+        <!-- Actions -->
+        <div class="footer-actions">
+          <a href="/listings/<%= listing._id %>/edit" class="btn btn-primary btn-soft">
+            ✏️ Edit Outfit
+          </a>
+
+          <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Are you sure you want to delete this outfit?')">
+            <button class="btn danger-btn btn-soft" type="submit">
+              🗑️ Delete Outfit
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function setMainImage(url){
+      document.getElementById("mainPreview").src = url;
+    }
+  </script>
+
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <a href="/admin#inventory-section">Back to Inventory</a>
+
+    <h1>LISTING DETAILS</h1>
+<ul>
+    <li><%= listing.name %></li>
+    <li><%= listing.itemId %></li>
+    <li>&#8377; <%= listing.rentPerDay.toLocaleString("en-IN") %></li>
+    <li><%= listing.status %></li>
+    <li><%= listing.images[0] %></li>
+</ul>
+
+<a href="/listings/<%= listing._id %>/edit">Edit this listing</a>
+<br><br>
+
+<form action="/listings/<%= listing._id %>?_method=DELETE" method="post">
+<button>DELETE</button></form> 
+</body>
+</html> -->
+

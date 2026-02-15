@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRELOVED | Floral Midi Dress & Community</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- 1. DESIGN TOKENS (Extracted from your images) --- */
+        :root {
+            --bg-cream: #F5F3EB;       /* Warm background base */
+            --card-white: #FFFFFF;     /* White for cards/sections */
+            --sage-text: #8E9C6C;      /* Logo and accent color */
+            --olive-btn: #9D8B65;      /* The 'Join Waitlist' button color */
+            --text-dark: #3E3C38;      /* Primary text */
+            --text-grey: #757575;      /* Secondary text */
+            --border-light: #E5E3DC;   /* Subtle borders */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fdeac1;
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 2. HEADER --- */
+        header {
+            background: var(--card-white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Georgia', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--sage-text);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            color: var(--sage-text);
+            font-size: 1.2rem;
+        }
+
+        /* --- 3. TOP PRODUCT SECTION (The Complex Split) --- */
+        .product-section {
+            display: grid;
+            grid-template-columns: 320px 1fr; /* Fixed left width */
+            gap: 30px;
+            background: var(--card-white);
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 4px; /* Slight rounding as seen in image */
+        }
+
+        /* Left: Image Gallery */
+        .gallery-col {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .main-img-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 420px;
+        }
+
+        .main-img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .explore-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(157, 139, 101, 0.9); /* Semi-transparent olive */
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+        }
+
+        .thumb-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            opacity: 0.8;
+            cursor: pointer;
+        }
+
+        /* Right: Banner + Details */
+        .details-col {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* The "How To Style" Banner */
+        .banner-card {
+            position: relative;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .banner-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-content {
+            position: absolute;
+            top: 50%;
+            left: 40px;
+            transform: translateY(-50%);
+            color: white;
+            max-width: 300px;
+        }
+
+        .banner-content h2 {
+            font-family: 'Georgia', serif;
+            font-size: 2rem;
+            line-height: 1.1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .circle-badge {
+            position: absolute;
+            top: 20px;
+            right: 180px; /* Positioned inside banner */
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+            padding: 5px;
+        }
+
+        /* Product Info Split */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr; /* Left side wider */
+            gap: 40px;
+        }
+
+        .product-title {
+            font-family: 'Georgia', serif;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .product-subtitle {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .sold-tag {
+            background: #CDC6B3;
+            color: white;
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background: #FAFAFA;
+            color: var(--text-grey);
+        }
+
+        .action-btn {
+            background-color: var(--olive-btn);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .sold-out-subtext {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #AAA;
+        }
+
+        .impact-section {
+            margin-top: 20px;
+            border-top: 1px solid var(--border-light);
+            padding-top: 15px;
+        }
+
+        .impact-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .impact-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .impact-icons img {
+            width: 35px;
+            height: 35px;
+            border-radius: 4px;
+            margin-left: 5px;
+        }
+
+        /* --- 4. "GIVE YOUR CLOTHES A SECOND CHANCE" SECTION --- */
+        .second-chance-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 80px 0;
+            gap: 50px;
+        }
+
+        .sc-content h2 {
+            font-family: 'Georgia', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .sc-content p {
+            color: var(--text-grey);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 450px;
+        }
+
+        .author-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .author-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-text {
+            font-size: 0.75rem;
+            color: #999;
+            max-width: 300px;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .step-item {
+            text-align: center;
+        }
+
+        .step-circle {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .step-circle img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .step-text {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* --- 5. "SELL MORE / COMMUNITY" GRID --- */
+        .community-section {
+            margin-bottom: 80px;
+        }
+
+        .section-header {
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .story-card {
+            background: var(--card-white);
+            border-radius: 8px;
+            overflow: hidden;
+            padding-bottom: 20px;
+        }
+
+        .story-img-container {
+            height: 280px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .story-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-content {
+            padding: 20px 20px 0;
+        }
+
+        .story-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .story-meta {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 15px;
+        }
+
+        .story-date {
+            font-size: 0.75rem;
+            color: #BBB;
+        }
+
+        /* --- 6. FOOTER --- */
+        footer {
+            background: var(--card-white);
+            padding: 40px 0;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            padding: 8px 15px;
+            width: 300px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 0.85rem;
+            color: var(--text-grey);
+        }
+    </style>
+</head>
+<body>
+    <%- include("partials/header") %>
+   
+
+    <div class="container">
+        <section class="product-section">
+            
+            <div class="gallery-col">
+                <div class="main-img-card">
+                    <img src="/pictures/haldi.jpg" alt="Floral Dress">
+                    <div class="explore-btn">Explore Now</div>
+                </div>
+                <div class="thumb-row">
+                    <img src="/pictures/haldi.jpg" class="thumb">
+                    <img src="/pictures/haldi.jpg" class="thumb">
+                    <img src="/pictures/haldi.jpg" class="thumb">
+                </div>
+            </div>
+
+            <div class="details-col">
+                
+                <div class="banner-card">
+                    <img src="/pictures/haldi.jpg" alt="Workshop">
+                    <div class="banner-content">
+                        <h2>How To Style<br>Vintage Scarves:<br>5 Creative Ideas</h2>
+                    </div>
+                    <div class="circle-badge">
+                        Sustainable<br>Style
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div>
+                        <h1 class="product-title">Floral Midi Dress</h1>
+                        <p class="product-subtitle">Boho Chic, Hand-picked Vintage Find</p>
+                        <div class="price-row">
+                            <span class="price">₹42.00</span>
+                            <span class="sold-tag">Sold</span>
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size: 0.85rem; font-weight: 600;">Size</label>
+                            <select class="form-select">
+                                <option>Excellent</option>
+                            </select>
+                        </div>
+                        <div style="font-size: 0.85rem; color: #888;">
+                            <p style="font-weight: 600; margin-bottom:5px; color:#333;">Product Details</p>
+                            <p>Simple sleek silhouette designed to minimize waste & maximize style.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                         <div class="form-group">
+                            <div style="display:flex; justify-content:space-between;">
+                                <label style="font-size: 0.85rem; font-weight: 600;">Filters</label>
+                            </div>
+                            <div style="display:flex; gap:10px; margin-top:5px;">
+                                <select class="form-select">
+                                    <option>Excellent</option>
+                                </select>
+                                <i class="fa-regular fa-heart" style="font-size: 1.2rem; color:#999; margin-top: 8px;"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                             <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                                <label style="font-size: 0.85rem; font-weight: 600;">Condition</label>
+                                <button style="background:#9D8B65; color:white; border:none; border-radius:4px; padding:2px 8px; font-size:0.6rem;">Sell One - Join Waitlist</button>
+                            </div>
+                        </div>
+
+                        <button class="action-btn">Sold Out - Join Waitlist</button>
+                        <p class="sold-out-subtext">Sold Out Item (Join waitlist)</p>
+
+                        <div class="impact-section">
+                            <p class="impact-title">Sustainability Impact</p>
+                            <div class="impact-details">
+                                <div>
+                                    Resurrected<br>Textile Input<br>2013
+                                </div>
+                                <div class="impact-icons">
+                                    <img src="/pictures/haldi.jpg">
+                                    <img src="/pictures/haldi.jpg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="second-chance-section">
+            <div class="sc-content">
+                <h2>REWEAVE: Give Your Clothes<br>a Second Chance</h2>
+                <p>Reweave's pre-loved works. Enter our circle as Fashion's Eunite way; twirl and end soulguilt in extinct list over tree lite arvens; igellesins, the last tidy find exda vorsting and tig dimelivelige.</p>
+                
+                <div class="author-row">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100" class="author-img">
+                    <p class="author-text">"One tool to vivify a wardrobe. The best investment I've made to sustainability."</p>
+                </div>
+                 <div class="author-row">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100" class="author-img">
+                    <p class="author-text">"About The Line drives. Kkest II/tat-tool: A must have feature."</p>
+                </div>
+
+                <button class="action-btn" style="width: auto; padding: 12px 30px;">Start Selling</button>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-circle">
+                         <img src="/pictures/haldi.jpg" alt="Shirt">
+                    </div>
+                    <p class="step-text">1. Prepare Your items</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle">
+                        <img src="/pictures/haldi.jpg" alt="Box">
+                    </div>
+                    <p class="step-text">2. Ship for Free</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle">
+                         <img src="/pictures/haldi.jpg" alt="Wallet">
+                    </div>
+                    <p class="step-text">3. Get Paid</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="community-section">
+            <h3 class="section-header">Sell More Also this</h3>
+            <div class="card-grid">
+                <div class="story-card">
+                    <div class="story-img-container">
+                        <img src="/pictures/haldi.jpg">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-title">Sustainable Fabrics:</div>
+                        <div class="story-meta">Tortles, Gin: hatas</div>
+                        <div class="story-date"><i class="fa-regular fa-square"></i> Randreevatile 508 26 2023</div>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-img-container">
+                        <img src="/pictures/haldi.jpg">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-title">Sustainable Gutries:</div>
+                        <div class="story-meta">Thitun, Kinow</div>
+                        <div class="story-date"><i class="fa-regular fa-square"></i> Seedbronst filoster 306 14 2023</div>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-img-container">
+                        <img src="/pictures/haldi.jpg">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-title">Community Storie:</div>
+                        <div class="story-meta">Meet Ovas To Fellces</div>
+                        <div class="story-date"><i class="fa-regular fa-square"></i> Rem Horodis Meet Our 508 8 2023</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+     
+    </div>
+    <%- include("partials/footer") %>
+<script>
+    
+    </script>
+</script>
+</body>
+</html>

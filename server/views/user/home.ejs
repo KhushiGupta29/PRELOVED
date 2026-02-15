@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PRELOVED | Rent, Earn & Sustain</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<%- include("partials/header") %>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>RENT, EARN & SUSTAIN<br></h1>
+        <h4>Your First Step Towards A Greener Future!</h4>
+        <button class="primary-btn">BUY RENTALS</button>
+        <button class="primary-btn">RENT OUT & EARN </button>
+        <!-- <span class="badge">Sustainable Style</span> -->
+    </div>
+</section>
+
+<!-- FEATURES -->
+<!--<section class="features">
+    <div class="feature green">
+        <h3>Discover Unique Pieces</h3>
+    </div>
+    <div class="feature light">
+        <h3>Reduce Fashion Waste</h3>
+    </div>
+    <div class="feature brown">
+        <h3>Join Our Community</h3>
+    </div>
+</section>
+
+<!-- WOMEN -->
+<section class="collections">
+    <h2>For Her</h2>
+
+   
+
+    <div class="cards">
+        <button class="slide-btn left" onclick="slideLeft()">&#10094;</button>
+        <div class="card">
+            <img src="/pictures/lahenga.jpg" alt="">
+            <h3>Lahenga</h3>
+            <button  onclick="lahenga()">View Collection</button>
+
+        </div>
+
+        <div class="card">
+            <img src="pictures/saari.jpg" alt="">
+            <h3>Sarees</h3>
+            <button onclick="lahenga()">View Collection</button>
+        </div>
+
+        <div class="card">
+            <img src="pictures/sharara.jpg" alt="">
+            <h3>Sharara</h3>
+            <button onclick="lahenga()">View Collection</button>
+        </div>
+        <button class="slide-btn right" onclick="slideRight()">&#10095;</button>
+    </div>
+</section>
+
+
+<!-- MEN -->
+<section class="collections">
+    <h2>For Him</h2>
+
+    <div class="cards">
+        <button class="slide-btn left" onclick="slideLeft()">&#10094;</button>
+        <div class="card">
+            <img src="pictures/sherwani.jpg" alt="">
+            <h3>Sherwani</h3>
+            <button>View Collection</button>
+        </div>
+
+        <div class="card">
+            <img src="pictures/tuxedo.jpg" alt="">
+            <h3>Tuxedo</h3>
+            <button>View Collection</button>
+        </div>
+
+        <div class="card">
+            <img src="pictures/kurtamen.jpg" alt="">
+            <h3>Kurta Set</h3>
+            <button>View Collection</button>
+           
+        </div>
+        <button class="slide-btn right" onclick="slideRight()">&#10095;</button>
+    </div>
+</section>
+
+<!-- CHOOSE BY EVENTS -->
+<section class="collections">
+    <h2>Choose by Event</h2>
+
+    <div class="cards">
+        <button class="slide-btn left" onclick="slideLeft()">&#10094;</button>
+        <div class="card">
+            <img src="pictures/haldi.jpg" alt="">
+            <h3>Haldi</h3>
+            <button>View Collection</button>
+        </div>
+
+        <div class="card">
+            <img src="pictures/concert.jpg" alt="">
+            <h3>Concert</h3>
+            <button>View Collection</button>
+        </div>
+
+        <div class="card">
+            <img src="pictures/date.jpg" alt="">
+            <h3>Anniversary</h3>
+            <button>View Collection</button>
+           
+        </div>
+        <button class="slide-btn right" onclick="slideRight()">&#10095;</button>
+    </div>
+</section>
+
+
+
+
+
+
+
+  <section class="donation-section">
+    <h2>Upcoming Donation Drives</h2>
+    <p class="subtitle">Support NGOs and be a part of the change 💖</p>
+  
+    <div class="donation-cards" id="donationCards">
+      <!-- Cards will be added using JS -->
+    </div>
+  </section>
+  
+
+<script>
+    const donationDrives = [
+      {
+        ngo: "Helping Hands NGO",
+        date: "25 Jan 2026",
+        time: "10:00 AM - 4:00 PM",
+        location: "Delhi"
+      },
+      {
+        ngo: "Care & Share Foundation",
+        date: "2 Feb 2026",
+        time: "11:00 AM - 5:00 PM",
+        location: "Mumbai"
+      },
+      {
+        ngo: "Hope For All",
+        date: "10 Feb 2026",
+        time: "9:00 AM - 1:00 PM",
+        location: "Bangalore"
+      }
+    ];
+    
+    const container = document.getElementById("donationCards");
+    
+    donationDrives.forEach(drive => {
+      const card = document.createElement("div");
+      card.classList.add("donation-card");
+    
+      card.innerHTML = `
+        <h3>${drive.ngo}</h3>
+        <p><span>Date:</span> ${drive.date}</p>
+        <p><span>Time:</span> ${drive.time}</p>
+        <p><span>Location:</span> ${drive.location}</p>
+        <button>Participate / Donate</button>
+      `;
+    
+      container.appendChild(card);
+    });
+    //LINKING COLLECTIONS WEBPAGES
+    function lahenga() {
+    window.location.href = "/user/lahenga";}
+  
+    </script>
+
+
+
+
+  <%- include("partials/footer") %>
+
+
+
+
+
+</body>
+</html>
